@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sultana — Everyday Luxury Store</title>
+    <meta
+      name="description"
+      content="Shop minimalist leather goods, fine fragrances, and handcrafted home objects. Built with pure HTML, CSS, JavaScript, and Firebase Authentication."
+    />
+    <meta property="og:title" content="Sultana — Everyday Luxury Store" />
+    <meta
+      property="og:description"
+      content="Shop minimalist leather goods, fine fragrances, and handcrafted home objects."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body id="top">
+    <!-- Slim Dismissible Announcement Bar -->
+    <div id="promoBar" class="promo-bar">
+      <p id="promoText">Free delivery across Bangladesh on orders over ৳3,000 · Cash on Delivery available</p>
+      <button type="button" id="closePromoBtn" class="promo-close" aria-label="Dismiss announcement">
+        &times;
+      </button>
+    </div>
+
+    <!-- Clean 3-Zone Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="brand">Sultana</a>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#shop" id="navShop">Shop</a>
+          <a href="#categories" id="navCategories">Collections</a>
+          <a href="#story" id="navStory">Story</a>
+          <a href="#contact" id="navContact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="accountBtn" class="header-link-btn">Sign In</button>
+          <button type="button" id="bagBtn" class="bag-trigger" aria-label="Open shopping bag">
+            <span id="bagLabel">Bag</span>
+            <span id="bagCount" class="bag-count tabular">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Storefront Hero -->
+      <section class="hero-band">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-top-row">
+              <p id="heroKicker" class="hero-kicker">Autumn–Winter Collection · Dhaka</p>
+              <div class="lang-switch" role="group" aria-label="Language selector">
+                <button type="button" id="langEnBtn" class="lang-btn active">EN</button>
+                <button type="button" id="langBnBtn" class="lang-btn">বাংলা</button>
+              </div>
+            </div>
+
+            <h1 id="heroTitle" class="hero-title">
+              Quiet objects crafted for daily living
+            </h1>
+
+            <p id="heroSubtitle" class="hero-subtitle">
+              Full-grain leather essentials, small-batch eau de parfum, and hand-finished ceramics designed to last.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#shop" id="heroShopBtn" class="btn btn-primary">Shop Collection</a>
+              <button type="button" id="heroAccountBtn" class="btn-text-link">Member Account</button>
+            </div>
+          </div>
+
+          <div class="hero-image-frame">
+            <img
+              src="./assets/hero-store.jpg"
+              alt="Forest green leather tote, amber perfume bottle, and matte ceramic vase on a travertine table"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Collection Grid -->
+      <section id="shop" class="section-band">
+        <div id="categories" class="container section-pad">
+          <div class="collection-header">
+            <div>
+              <h2 id="shopHeading" class="section-title">Featured Collection</h2>
+              <p id="shopSubheading" class="section-subtitle">
+                Six considered pieces in leather, fragrance, and stoneware.
+              </p>
+            </div>
+
+            <div class="catalog-controls">
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search products..."
+                aria-label="Search products"
+              />
+            </div>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter by category">
+            <button type="button" role="tab" aria-selected="true" class="filter-tab active" data-cat="all" id="catAll">
+              All Pieces
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="filter-tab" data-cat="leather" id="catLeather">
+              Leather Goods
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="filter-tab" data-cat="fragrance" id="catFragrance">
+              Fragrance
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="filter-tab" data-cat="home" id="catHome">
+              Home &amp; Living
+            </button>
+          </div>
+
+          <div id="productGrid" class="product-grid"></div>
+          <p id="emptyProductsMsg" class="empty-catalog hidden">
+            No products matched your search. Try another keyword or category.
+          </p>
+        </div>
+      </section>
+
+      <!-- Story & Promises Band -->
+      <section id="story" class="section-band story-band">
+        <div class="container section-pad story-grid">
+          <div class="story-media">
+            <img
+              src="./assets/studio.jpg"
+              alt="Minimalist sunlit Sultana studio interior"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          <div class="story-copy">
+            <p id="storyKicker" class="hero-kicker">Our Approach</p>
+            <h2 id="storyTitle" class="section-title">Made with patience, delivered with care</h2>
+            <p id="storyBody" class="story-body">
+              Every Sultana item is produced in small batches using honest materials—vegetable-tanned leather, fine botanical oils, and raw stoneware clay. Orders are inspected and packed in Dhaka with nationwide Cash on Delivery.
+            </p>
+
+            <div class="promise-list">
+              <div class="promise-item">
+                <span class="promise-num mono">01.</span>
+                <div>
+                  <h3 id="promise1Title">Cash on Delivery</h3>
+                  <p id="promise1Body" class="muted">Pay in cash upon arrival anywhere in Bangladesh.</p>
+                </div>
+              </div>
+              <div class="promise-item">
+                <span class="promise-num mono">02.</span>
+                <div>
+                  <h3 id="promise2Title">Free Delivery over ৳3,000</h3>
+                  <p id="promise2Body" class="muted">Standard flat rate ৳100 for smaller orders.</p>
+                </div>
+              </div>
+              <div class="promise-item">
+                <span class="promise-num mono">03.</span>
+                <div>
+                  <h3 id="promise3Title">7-Day Easy Exchange</h3>
+                  <p id="promise3Body" class="muted">Unused pieces in original packaging can be exchanged hassle-free.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet Footer -->
+    <footer id="contact" class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="footer-brand">Sultana</p>
+          <p id="footerTagline" class="footer-note">
+            Everyday leather goods, fine fragrances, and handcrafted ceramics.
+          </p>
+          <p class="footer-note mono">care@sultana-store.example · Banani, Dhaka</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#shop" id="footShop">Shop</a>
+          <a href="#story" id="footStory">Our Story</a>
+          <button type="button" id="footAccountBtn" class="footer-btn-link">Account</button>
+          <button type="button" id="footLangBtn" class="footer-btn-link">বাংলা</button>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span id="footerCopy">© 2026 Sultana Store</span>
+        <span class="mono">Firebase: sultana-61ee6</span>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <div class="modal-panel product-modal-panel">
+        <button type="button" id="closeProductModal" class="modal-close" aria-label="Close product details">
+          &times;
+        </button>
+
+        <div class="pdp-grid">
+          <div class="pdp-media">
+            <img id="pmImg" src="" alt="" referrerpolicy="no-referrer" />
+          </div>
+
+          <div class="pdp-info">
+            <p id="pmCategory" class="pdp-category"></p>
+            <h2 id="pmTitle" class="pdp-title"></h2>
+            <p id="pmPrice" class="pdp-price tabular"></p>
+            <p id="pmDesc" class="pdp-desc"></p>
+
+            <div class="pdp-variants">
+              <p id="pmVariantLabel" class="field-label">Select option</p>
+              <div id="pmVariantList" class="variant-row"></div>
+            </div>
+
+            <div class="pdp-buy-row">
+              <div class="qty-stepper" aria-label="Quantity">
+                <button type="button" id="pmQtyMinus" aria-label="Decrease quantity">&minus;</button>
+                <span id="pmQtyVal" class="tabular">1</span>
+                <button type="button" id="pmQtyPlus" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" id="pmAddBtn" class="btn btn-primary flex-1">Add to Bag</button>
+            </div>
+            <p id="pmStockNote" class="pdp-stock">In stock · Dispatches from Dhaka in 24–48 hours</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide-Over Shopping Bag Drawer -->
+    <div id="bagBackdrop" class="drawer-backdrop hidden"></div>
+    <aside id="bagDrawer" class="bag-drawer hidden" aria-label="Shopping bag" aria-hidden="true">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">Your Bag</h2>
+        <button type="button" id="closeBagBtn" class="modal-close static-close" aria-label="Close shopping bag">
+          &times;
+        </button>
+      </div>
+
+      <div id="freeShipNote" class="ship-note"></div>
+
+      <div id="bagItemsWrap" class="drawer-body"></div>
+
+      <div id="bagEmptyState" class="drawer-empty hidden">
+        <p id="bagEmptyText" class="muted">Your shopping bag is empty.</p>
+        <button type="button" id="continueShopBtn" class="btn btn-outline">Browse Collection</button>
+      </div>
+
+      <div id="bagFooter" class="drawer-footer">
+        <div class="sum-row">
+          <span id="lblSubtotal">Subtotal</span>
+          <span id="bagSubtotal" class="tabular">৳0</span>
+        </div>
+        <div class="sum-row">
+          <span id="lblDelivery">Delivery</span>
+          <span id="bagDelivery" class="tabular">৳100</span>
+        </div>
+        <div class="sum-row sum-total">
+          <span id="lblTotal">Total</span>
+          <span id="bagTotal" class="tabular">৳0</span>
+        </div>
+        <button type="button" id="checkoutBtn" class="btn btn-primary full">Proceed to Checkout</button>
+      </div>
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="modal-panel checkout-panel">
+        <button type="button" id="closeCheckoutBtn" class="modal-close" aria-label="Close checkout">
+          &times;
+        </button>
+
+        <div id="checkoutFormView">
+          <h2 id="checkoutTitle" class="modal-heading">Checkout</h2>
+          <p id="checkoutSubtitle" class="muted modal-sub">
+            Complete your delivery information below. Cash on Delivery is available nationwide.
+          </p>
+
+          <div id="checkoutAuthHint" class="inline-hint hidden">
+            <span id="checkoutAuthHintText">Want to save this order to your account?</span>
+            <button type="button" id="checkoutSignInBtn" class="btn-text-link">Sign In</button>
+          </div>
+
+          <div id="checkoutAlert" class="alert hidden" role="alert"></div>
+
+          <form id="checkoutForm" class="form-stack" novalidate>
+            <div class="form-two">
+              <div class="field">
+                <label for="coName" id="lblCoName">Full name</label>
+                <input type="text" id="coName" required placeholder="Sultana Islam" />
+              </div>
+              <div class="field">
+                <label for="coPhone" id="lblCoPhone">Phone number</label>
+                <input type="tel" id="coPhone" required placeholder="01XXXXXXXXX" />
+              </div>
+            </div>
+
+            <div class="form-two">
+              <div class="field">
+                <label for="coEmail" id="lblCoEmail">Email (optional)</label>
+                <input type="email" id="coEmail" placeholder="name@example.com" />
+              </div>
+              <div class="field">
+                <label for="coCity" id="lblCoCity">City / District</label>
+                <select id="coCity">
+                  <option value="Dhaka">Dhaka</option>
+                  <option value="Chattogram">Chattogram</option>
+                  <option value="Sylhet">Sylhet</option>
+                  <option value="Rajshahi">Rajshahi</option>
+                  <option value="Khulna">Khulna</option>
+                  <option value="Other">Other District</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="coAddress" id="lblCoAddress">Full delivery address</label>
+              <input type="text" id="coAddress" required placeholder="House, Road, Area" />
+            </div>
+
+            <div class="field">
+              <label id="lblPayment">Payment method</label>
+              <div class="payment-options">
+                <label class="radio-option">
+                  <input type="radio" name="payment" value="Cash on Delivery" checked />
+                  <span id="payCod">Cash on Delivery</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="payment" value="bKash (on confirmation)" />
+                  <span id="payBkash">bKash (on confirmation)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="checkout-summary">
+              <div class="sum-row">
+                <span id="coItemsCount">0 items</span>
+                <span id="coFinalTotal" class="tabular total-emphasis">৳0</span>
+              </div>
+            </div>
+
+            <button type="submit" id="placeOrderBtn" class="btn btn-primary full">Place Order</button>
+          </form>
+        </div>
+
+        <div id="orderSuccessView" class="order-success hidden">
+          <p class="hero-kicker" id="orderConfirmedLabel">Order Confirmed</p>
+          <h2 id="orderConfirmedTitle" class="modal-heading">Thank you for your order</h2>
+          <p id="orderReceiptMeta" class="mono order-id-line"></p>
+          <div id="orderReceiptSummary" class="receipt-box"></div>
+          <button type="button" id="doneOrderBtn" class="btn btn-primary full">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Firebase Authentication & Member Account Modal -->
+    <div id="authModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-panel auth-panel">
+        <button type="button" id="closeAuthBtn" class="modal-close" aria-label="Close account window">
+          &times;
+        </button>
+
+        <!-- Signed Out Auth View -->
+        <div id="signedOutPanel">
+          <h2 id="authModalTitle" class="modal-heading">Account</h2>
+          <p id="authModalSub" class="muted modal-sub">
+            Sign in with Firebase Authentication to manage your profile and view order history.
+          </p>
+
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" aria-selected="true" class="tab active" data-amode="signin" id="atabSignin">
+              Sign In
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="tab" data-amode="signup" id="atabSignup">
+              Register
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="tab" data-amode="reset" id="atabReset">
+              Reset
+            </button>
+          </div>
+
+          <div id="authAlert" class="alert hidden" role="alert"></div>
+
+          <form id="authForm" class="form-stack" novalidate>
+            <div id="authNameGroup" class="field hidden">
+              <label for="authName" id="lblAuthName">Full name</label>
+              <input type="text" id="authName" autocomplete="name" placeholder="Sultana Islam" />
+            </div>
+
+            <div class="field">
+              <label for="authEmail" id="lblAuthEmail">Email address</label>
+              <input type="email" id="authEmail" autocomplete="email" required placeholder="name@example.com" />
+            </div>
+
+            <div id="authPasswordGroup" class="field">
+              <label for="authPassword" id="lblAuthPassword">Password</label>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="authPassword"
+                  autocomplete="current-password"
+                  required
+                  placeholder="At least 6 characters"
+                />
+                <button type="button" id="togglePwBtn" class="toggle-pw">Show</button>
+              </div>
+            </div>
+
+            <button type="submit" id="authSubmitBtn" class="btn btn-primary full">Sign In</button>
+          </form>
+
+          <div id="googleWrap">
+            <div class="divider"><span id="orText">or</span></div>
+            <button type="button" id="googleBtn" class="btn btn-outline full">
+              <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+              </svg>
+              <span id="googleBtnText">Continue with Google</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Signed In Account View -->
+        <div id="signedInPanel" class="hidden">
+          <div class="account-head">
+            <div>
+              <p class="hero-kicker" id="acctMemberLabel">Member Account</p>
+              <h2 id="acctWelcomeName" class="modal-heading">Welcome</h2>
+              <p id="acctEmailText" class="muted"></p>
+            </div>
+            <button type="button" id="signOutBtn" class="btn btn-outline">Sign Out</button>
+          </div>
+
+          <div id="acctAlert" class="alert hidden" role="alert"></div>
+
+          <div class="verify-row">
+            <span id="acctVerifyText" class="verify-status"></span>
+            <button type="button" id="acctSendVerifyBtn" class="btn btn-sm hidden">Verify Email</button>
+            <button type="button" id="acctRefreshBtn" class="btn btn-sm">Refresh</button>
+          </div>
+
+          <form id="acctProfileForm" class="acct-profile-form">
+            <input type="text" id="acctNewName" placeholder="Display name" aria-label="Display name" />
+            <button type="submit" id="acctSaveNameBtn" class="btn btn-dark">Save</button>
+          </form>
+
+          <div class="order-history-section">
+            <h3 id="ordersHeading">Order History</h3>
+            <ul id="ordersList" class="orders-list"></ul>
+            <p id="ordersEmpty" class="muted empty-orders">You haven't placed any orders yet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
